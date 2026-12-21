@@ -33,6 +33,7 @@ export default {
           { text: 'AI', link: '/categories/ai' },
           { text: '后端', link: '/categories/backend' },
           { text: '学习', link: '/categories/learning' },
+          { text: '游戏', link: '/categories/games' },
         ]
       },
       { text: '标签', link: '/tags' },
@@ -63,6 +64,13 @@ export default {
           collapsed: true,
           items: []
         },
+        {
+          text: '游戏',
+          collapsed: false,
+          items: [
+            { text: '《五虎将后传 I》三人普通攻略', link: '/posts/wuhujiang-3p/' },
+          ]
+        },
       ],
       '/categories/': [
         {
@@ -72,6 +80,7 @@ export default {
             { text: 'AI', link: '/categories/ai' },
             { text: '后端', link: '/categories/backend' },
             { text: '学习', link: '/categories/learning' },
+            { text: '游戏', link: '/categories/games' },
           ]
         }
       ]

@@ -1,16 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 2.5 40 40">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#8B4513"/>
-      <stop offset="100%" stop-color="#D2691E"/>
-    </linearGradient>
+    <clipPath id="body">
+      <path d="M22.1 8.5 Q24 5 25.9 8.5 L41.1 36.5 Q43 40 39 40 L9 40 Q5 40 6.9 36.5 Z"/>
+    </clipPath>
   </defs>
-  <!-- Zongzi (rice dumpling) shape - triangle with leaf wrap -->
-  <path d="M24 4 L42 38 Q42 44 36 44 L12 44 Q6 44 6 38 Z" fill="url(#g)" stroke="#5C3317" stroke-width="1.5"/>
-  <!-- Bamboo leaf wrapping lines -->
-  <path d="M14 20 Q24 16 34 22" stroke="#2E5E1E" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <path d="M12 28 Q24 24 36 30" stroke="#2E5E1E" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <!-- String tie -->
-  <path d="M22 14 L24 4 L26 14" stroke="#8B6914" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-  <line x1="22" y1="14" x2="26" y2="14" stroke="#8B6914" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Zongzi: bamboo-leaf green rounded triangle -->
+  <path d="M22.1 8.5 Q24 5 25.9 8.5 L41.1 36.5 Q43 40 39 40 L9 40 Q5 40 6.9 36.5 Z" fill="#2F7D4F"/>
+  <g clip-path="url(#body)">
+    <!-- Lighter left facet, like a folded leaf -->
+    <path d="M24 0 L24 48 L0 48 Z" fill="#48A268"/>
+    <!-- Cream string tied around the middle -->
+    <rect x="0" y="26" width="48" height="5" fill="#F4E7BF"/>
+  </g>
 </svg>

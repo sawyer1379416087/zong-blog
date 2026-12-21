@@ -1,7 +1,7 @@
 <script setup>
 import { useData, withBase } from 'vitepress'
 import { computed } from 'vue'
-import { formatDate } from './utils.js'
+import { formatDate, categoryColor, categorySlug } from './utils.js'
 
 const { frontmatter } = useData()
 
@@ -10,19 +10,21 @@ const date = computed(() => formatDate(frontmatter.value.date))
 const category = computed(() => frontmatter.value.category || '')
 const show = computed(() => date.value || category.value || tags.value.length)
 
-const categorySlug = {
-  建站: 'building', AI: 'ai', 后端: 'backend', 学习: 'learning', 游戏: 'games',
-}
-const categoryUrl = computed(() =>
-  categorySlug[category.value] ? withBase(`/categories/${categorySlug[category.value]}`) : ''
-)
+const categoryUrl = computed(() => {
+  const slug = categorySlug(category.value)
+  return slug ? withBase(`/categories/${slug}`) : ''
+})
 </script>
 
 <template>
   <div v-if="show" class="article-meta">
-    <a v-if="category && categoryUrl" class="meta-category" :href="categoryUrl">{{ category }}</a>
-    <span v-else-if="category" class="meta-category">{{ category }}</span>
-    <span v-if="category && date" class="dot">·</span>
+    <component
+      :is="categoryUrl ? 'a' : 'span'"
+      v-if="category"
+      class="meta-category"
+      :href="categoryUrl || undefined"
+      :style="{ '--cat': categoryColor(category) }"
+    >{{ category }}</component>
     <time v-if="date">{{ date }}</time>
     <template v-if="tags.length">
       <span class="dot">·</span>
@@ -58,8 +60,23 @@ const categoryUrl = computed(() =>
 }
 
 .meta-category {
-  color: var(--vp-c-text-2) !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px !important;
+  border-radius: 999px;
+  font-size: 0.8rem;
   font-weight: 600;
+  color: var(--cat) !important;
+  background: color-mix(in srgb, var(--cat) 10%, transparent);
+}
+
+.meta-category::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cat);
 }
 
 .dot {

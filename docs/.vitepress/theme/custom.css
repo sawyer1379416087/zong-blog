@@ -1,31 +1,38 @@
 /* ============================================================
-   粽的博客 — minimal black & white
-   White paper, near-black ink, one system-sans typeface everywhere.
-   Blue is reserved for links and "you are here"; everything else
-   (list numbers, category labels, meta) stays in greys.
+   粽的博客 — crisp white with a little colour
+   Every surface is pure white; areas are separated by hairline borders,
+   never by grey fills. Colour comes from three places only: the hero's
+   blue→violet gradient, per-category badges, and blue links / "you are here".
    ============================================================ */
 
 :root {
-  --z-accent-rgb: 11, 107, 203;
+  --z-accent-rgb: 37, 99, 235;
 
-  --vp-c-brand-1: #0B6BCB;
-  --vp-c-brand-2: #1A7AD9;
-  --vp-c-brand-3: #0958A8;
+  --vp-c-brand-1: #2563EB;
+  --vp-c-brand-2: #3B82F6;
+  --vp-c-brand-3: #1D4ED8;
   --vp-c-brand-soft: rgba(var(--z-accent-rgb), 0.08);
 
-  --vp-home-hero-name-color: var(--vp-c-text-1);
-  --vp-home-hero-name-background: none;
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(110deg, #0A0A0A 20%, #2563EB 62%, #7C3AED 100%);
+  --z-hero-dot: rgba(0, 0, 0, 0.09);
 
   --vp-c-bg: #FFFFFF;
-  --vp-c-bg-alt: #FAFAFA;
-  --vp-c-bg-soft: #F5F5F5;
-  --vp-c-bg-mute: #EDEDED;
+  --vp-c-bg-alt: #FFFFFF;
+  --vp-c-bg-soft: #F4F4F5;
+  --vp-c-bg-mute: #E4E4E7;
+  --vp-code-block-bg: #F7F7F8;
+  --vp-code-copy-code-bg: #EFEFF1;
   --vp-c-bg-elev: #FFFFFF;
-  --vp-c-divider: #EAEAEA;
-  --vp-c-gutter: #EAEAEA;
-  --vp-c-text-1: #111111;
-  --vp-c-text-2: #555555;
-  --vp-c-text-3: #8F8F8F;
+  --vp-c-divider: #ECECEE;
+  --vp-c-gutter: #ECECEE;
+  --vp-c-text-1: #0A0A0A;
+  --vp-c-text-2: #52525B;
+  --vp-c-text-3: #8E8E96;
+  --z-card-border: #E7E7EA;
+  --z-card-border-hover: #C9C9CF;
+  --z-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --z-card-shadow-hover: 0 8px 24px rgba(15, 23, 42, 0.08);
 
   --vp-button-alt-bg: #FFFFFF;
   --vp-button-alt-border: #E0E0E0;
@@ -33,14 +40,14 @@
   --vp-button-alt-hover-bg: #FAFAFA;
   --vp-button-alt-hover-border: #CCCCCC;
   --vp-button-alt-hover-text: var(--vp-c-text-1);
-  --vp-button-brand-bg: #111111;
-  --vp-button-brand-border: #111111;
+  --vp-button-brand-bg: #0A0A0A;
+  --vp-button-brand-border: #0A0A0A;
   --vp-button-brand-text: #FFFFFF;
   --vp-button-brand-hover-bg: #333333;
   --vp-button-brand-hover-border: #333333;
   --vp-button-brand-hover-text: #FFFFFF;
 
-  --vp-custom-block-tip-bg: #F5F8FC;
+  --vp-custom-block-tip-bg: #F3F7FF;
   --vp-custom-block-tip-border: transparent;
   --vp-custom-block-warning-bg: #FFF9EB;
   --vp-custom-block-warning-border: transparent;
@@ -61,16 +68,21 @@
 }
 
 .dark {
-  --z-accent-rgb: 82, 163, 245;
+  --z-accent-rgb: 96, 165, 250;
 
-  --vp-c-brand-1: #52A3F5;
-  --vp-c-brand-2: #6DB2F7;
-  --vp-c-brand-3: #3D8FE0;
+  --vp-c-brand-1: #60A5FA;
+  --vp-c-brand-2: #93C5FD;
+  --vp-c-brand-3: #3B82F6;
+
+  --vp-home-hero-name-background: linear-gradient(110deg, #FFFFFF 20%, #60A5FA 62%, #A78BFA 100%);
+  --z-hero-dot: rgba(255, 255, 255, 0.08);
   --vp-c-brand-soft: rgba(var(--z-accent-rgb), 0.12);
 
   --vp-c-bg: #0A0A0A;
-  --vp-c-bg-alt: #0F0F0F;
+  --vp-c-bg-alt: #0A0A0A;
   --vp-c-bg-soft: #1A1A1A;
+  --vp-code-block-bg: #141416;
+  --vp-code-copy-code-bg: #1E1E21;
   --vp-c-bg-mute: #242424;
   --vp-c-bg-elev: #141414;
   --vp-c-divider: #262626;
@@ -78,6 +90,10 @@
   --vp-c-text-1: #EDEDED;
   --vp-c-text-2: #A1A1A1;
   --vp-c-text-3: #737373;
+  --z-card-border: #232326;
+  --z-card-border-hover: #3A3A3F;
+  --z-card-shadow: none;
+  --z-card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.5);
 
   --vp-button-alt-bg: #0A0A0A;
   --vp-button-alt-border: #333333;
@@ -110,9 +126,27 @@ body {
 
 /* ==================== Hero ==================== */
 
+/* Faint dot grid behind the hero that fades out towards the edges. */
+.VPHome .VPHero {
+  position: relative;
+  isolation: isolate;
+}
+
+.VPHome .VPHero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(var(--z-hero-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 30% 40%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 80% at 30% 40%, #000 30%, transparent 75%);
+  pointer-events: none;
+}
+
 .VPHero .name .clip {
   font-weight: 800;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 .VPHero .text {
@@ -136,9 +170,15 @@ body {
 }
 
 .VPHero .actions .VPButton {
-  border-radius: 4px;
+  border-radius: 999px;
   padding: 0 24px;
   font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.VPHero .actions .VPButton.brand:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.25);
 }
 
 /* ==================== Home: latest posts ==================== */
@@ -155,10 +195,9 @@ body {
 }
 
 .vp-doc h2.home-latest-title {
-  margin: 0 0 12px;
-  padding: 0 0 12px;
+  margin: 0 0 16px;
+  padding: 0;
   border-top: none;
-  border-bottom: 1px solid var(--vp-c-divider);
   font-size: 0.85rem;
   line-height: 1.6;
   font-weight: 600;
@@ -388,4 +427,20 @@ body {
     animation-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ==================== Pure-white chrome ==================== */
+
+.VPSidebar {
+  background: var(--vp-c-bg) !important;
+}
+
+.DocSearch-Button {
+  background: var(--vp-c-bg) !important;
+  border: 1px solid var(--z-card-border) !important;
+  border-radius: 8px !important;
+}
+
+.DocSearch-Button:hover {
+  border-color: var(--z-card-border-hover) !important;
 }

@@ -137,17 +137,20 @@ function selectTag(tag) {
   border-radius: 999px;
   font-size: 0.86rem;
   color: var(--vp-c-text-2);
-  background: var(--vp-c-bg-soft);
+  background: var(--vp-c-bg);
+  border: 1px solid var(--z-card-border);
   cursor: pointer;
-  transition: color 0.2s ease, background 0.2s ease;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
 .tag-pill:hover {
   color: var(--vp-c-brand-1);
+  border-color: var(--z-card-border-hover);
 }
 
 .tag-pill.active {
   background: var(--vp-c-text-1);
+  border-color: var(--vp-c-text-1);
   color: var(--vp-c-bg);
 }
 

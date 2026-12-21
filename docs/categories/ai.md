@@ -1,7 +1,11 @@
+---
+prev: false
+next: false
+lastUpdated: false
+---
+
 # AI
 
 大模型、机器学习、AI 工程化的学习笔记。
 
-## 文章列表
-
-*暂无文章，敬请期待...*
+<PostList category="AI" />

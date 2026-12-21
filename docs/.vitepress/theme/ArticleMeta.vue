@@ -1,116 +1,77 @@
 <script setup>
-import { useData } from 'vitepress'
+import { useData, withBase } from 'vitepress'
 import { computed } from 'vue'
-import { withBase } from 'vitepress'
+import { formatDate } from './utils.js'
 
 const { frontmatter } = useData()
 
 const tags = computed(() => frontmatter.value.tags || [])
-const rawDate = computed(() => frontmatter.value.date || '')
+const date = computed(() => formatDate(frontmatter.value.date))
 const category = computed(() => frontmatter.value.category || '')
-const show = computed(() => rawDate.value || category.value || tags.value.length)
+const show = computed(() => date.value || category.value || tags.value.length)
 
-const date = computed(() => {
-  if (!rawDate.value) return ''
-  const d = new Date(rawDate.value)
-  if (isNaN(d.getTime())) return String(rawDate.value)
-  return d.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' })
-})
-
-function tagUrl(tag) {
-  return withBase(`/tags?tag=${encodeURIComponent(tag)}`)
+const categorySlug = {
+  建站: 'building', AI: 'ai', 后端: 'backend', 学习: 'learning', 游戏: 'games',
 }
+const categoryUrl = computed(() =>
+  categorySlug[category.value] ? withBase(`/categories/${categorySlug[category.value]}`) : ''
+)
 </script>
 
 <template>
-  <div v-if="show" class="article-info">
-    <div class="info-header">
-      <span class="info-category" v-if="category">{{ category }}</span>
-      <span class="info-date" v-if="date">{{ date }}</span>
-    </div>
-    <div class="info-tags" v-if="tags.length">
+  <div v-if="show" class="article-meta">
+    <a v-if="category && categoryUrl" class="meta-category" :href="categoryUrl">{{ category }}</a>
+    <span v-else-if="category" class="meta-category">{{ category }}</span>
+    <span v-if="category && date" class="dot">·</span>
+    <time v-if="date">{{ date }}</time>
+    <template v-if="tags.length">
+      <span class="dot">·</span>
       <a
         v-for="tag in tags"
         :key="tag"
-        :href="tagUrl(tag)"
-        class="info-tag"
-      >{{ tag }}</a>
-    </div>
-    <div class="info-rule"></div>
+        :href="withBase(`/tags?tag=${encodeURIComponent(tag)}`)"
+        class="meta-tag"
+      >#{{ tag }}</a>
+    </template>
   </div>
 </template>
 
 <style scoped>
-.article-info {
-  margin-bottom: 36px;
-  animation: fadeIn 0.6s ease-out;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.info-header {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 14px;
-}
-
-.info-category {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 14px;
-  border-radius: 2px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  background: var(--vp-c-brand-1);
-  color: #fff;
-  letter-spacing: 0.06em;
-  font-family: 'Noto Serif SC', serif;
-}
-
-.info-date {
-  font-size: 0.82rem;
-  color: var(--vp-c-text-3);
-  font-family: 'Crimson Pro', serif;
-  font-style: italic;
-}
-
-.info-tags {
+.article-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 20px;
-}
-
-.info-tag {
-  display: inline-flex;
   align-items: center;
-  padding: 2px 12px;
-  border-radius: 2px;
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: var(--vp-c-text-2);
-  background: var(--vp-c-bg-soft);
-  border: 1px solid var(--vp-c-divider);
-  transition: all 0.3s ease;
-  letter-spacing: 0.02em;
+  gap: 4px 10px;
+  margin: -8px 0 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  font-family: var(--vp-font-family-base);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--vp-c-text-3);
+}
+
+.article-meta a {
   text-decoration: none;
-  cursor: pointer;
+  border: none;
+  padding: 0;
 }
 
-.info-tag:hover {
-  color: var(--vp-c-brand-1);
-  border-color: var(--vp-c-brand-1);
-  background: var(--vp-c-brand-soft);
+.meta-category {
+  color: var(--vp-c-brand-1) !important;
+  font-weight: 600;
 }
 
-.info-rule {
-  width: 24px;
-  height: 1px;
-  background: var(--vp-c-brand-1);
-  opacity: 0.4;
+.dot {
+  opacity: 0.6;
+}
+
+.meta-tag {
+  color: var(--vp-c-text-3) !important;
+  transition: color 0.2s ease;
+}
+
+.meta-tag:hover {
+  color: var(--vp-c-brand-1) !important;
 }
 </style>

@@ -2,6 +2,7 @@
 title: 《五虎将后传 I》普通难度完整攻略：流程、Boss、出装与三人阵容
 date: 2026-12-21
 category: 游戏
+short: 《五虎将后传 I》普通难度攻略
 tags:
   - 魔兽争霸 III
   - KK 对战平台

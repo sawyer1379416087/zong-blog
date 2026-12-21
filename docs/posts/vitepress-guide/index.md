@@ -2,6 +2,7 @@
 title: 用 VitePress 从零搭建个人博客
 date: 2026-03-30
 category: 建站
+short: VitePress 搭建个人博客
 tags:
   - VitePress
   - Vue

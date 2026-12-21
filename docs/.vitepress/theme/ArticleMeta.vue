@@ -58,7 +58,7 @@ const categoryUrl = computed(() =>
 }
 
 .meta-category {
-  color: var(--vp-c-brand-1) !important;
+  color: var(--vp-c-text-2) !important;
   font-weight: 600;
 }
 

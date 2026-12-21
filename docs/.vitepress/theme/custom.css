@@ -1,54 +1,57 @@
 /* ============================================================
-   粽的博客 — Ink & Paper
-   One accent (vermilion 朱砂). Cinnabar only marks "you are here".
-   Gold / bamboo only appear inside tip/warning containers.
-   Headings: system Song/serif. Body & UI: system sans.
+   粽的博客 — calm reading palette
+   Neutral paper, soft dark-grey ink, one muted 青 (grey-teal) accent.
+   The accent is reserved for links and "you are here"; everything
+   else (list numbers, category labels, meta) stays in greys.
+   Gold / bamboo / red only appear inside tip/warning/danger callouts.
    ============================================================ */
 
 :root {
-  --vp-c-brand-1: #B03A26;
-  --vp-c-brand-2: #C24A33;
-  --vp-c-brand-3: #8E2D1C;
-  --vp-c-brand-soft: rgba(176, 58, 38, 0.1);
+  --z-accent-rgb: 46, 110, 106;
 
-  --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: linear-gradient(120deg, #1E1A16 0%, #3A2E26 45%, #B03A26 100%);
+  --vp-c-brand-1: #2E6E6A;
+  --vp-c-brand-2: #3B7F7A;
+  --vp-c-brand-3: #245955;
+  --vp-c-brand-soft: rgba(var(--z-accent-rgb), 0.1);
 
-  --vp-c-bg: #FAF8F4;
-  --vp-c-bg-alt: #F3F0EA;
-  --vp-c-bg-soft: #EEEAE2;
-  --vp-c-bg-mute: #E5E0D6;
+  --vp-home-hero-name-color: var(--vp-c-text-1);
+  --vp-home-hero-name-background: none;
+
+  --vp-c-bg: #F8F8F6;
+  --vp-c-bg-alt: #F1F1EE;
+  --vp-c-bg-soft: #ECECE8;
+  --vp-c-bg-mute: #E3E3DE;
   --vp-c-bg-elev: #FFFFFF;
-  --vp-c-divider: rgba(30, 26, 22, 0.1);
-  --vp-c-gutter: rgba(30, 26, 22, 0.08);
-  --vp-c-text-1: #1E1A16;
-  --vp-c-text-2: #4A443D;
-  --vp-c-text-3: #857C70;
+  --vp-c-divider: rgba(40, 44, 48, 0.09);
+  --vp-c-gutter: rgba(40, 44, 48, 0.07);
+  --vp-c-text-1: #33363A;
+  --vp-c-text-2: #5E6369;
+  --vp-c-text-3: #8C9197;
 
-  /* Default VitePress "alt" button is cool grey; match it to paper. */
   --vp-button-alt-bg: transparent;
-  --vp-button-alt-border: rgba(30, 26, 22, 0.2);
+  --vp-button-alt-border: rgba(40, 44, 48, 0.18);
   --vp-button-alt-text: var(--vp-c-text-1);
   --vp-button-alt-hover-bg: var(--vp-c-bg-soft);
   --vp-button-alt-hover-border: var(--vp-c-brand-1);
   --vp-button-alt-hover-text: var(--vp-c-brand-1);
-  --vp-button-brand-bg: #1E1A16;
-  --vp-button-brand-border: #1E1A16;
-  --vp-button-brand-text: #FAF8F4;
-  --vp-button-brand-hover-bg: #B03A26;
-  --vp-button-brand-hover-border: #B03A26;
+  --vp-button-brand-bg: var(--vp-c-brand-1);
+  --vp-button-brand-border: var(--vp-c-brand-1);
+  --vp-button-brand-text: #FFFFFF;
+  --vp-button-brand-hover-bg: var(--vp-c-brand-2);
+  --vp-button-brand-hover-border: var(--vp-c-brand-2);
   --vp-button-brand-hover-text: #FFFFFF;
 
-  --vp-custom-block-tip-bg: rgba(107, 142, 35, 0.07);
+  --vp-custom-block-tip-bg: rgba(var(--z-accent-rgb), 0.06);
   --vp-custom-block-tip-border: transparent;
-  --vp-custom-block-warning-bg: rgba(184, 134, 11, 0.08);
+  --vp-custom-block-warning-bg: rgba(184, 134, 11, 0.07);
   --vp-custom-block-warning-border: transparent;
-  --vp-custom-block-danger-bg: rgba(194, 59, 34, 0.07);
+  --vp-custom-block-danger-bg: rgba(180, 70, 60, 0.06);
   --vp-custom-block-danger-border: transparent;
 
-  --z-cinnabar: #B03A26;
-  --z-gold: #B8860B;
-  --z-bamboo: #6B8E23;
+  --z-here: var(--vp-c-brand-1);
+  --z-tip: #4F8A84;
+  --z-warn: #B8913A;
+  --z-danger: #B4574C;
 
   --z-font-heading: 'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC', 'Noto Serif CJK SC', serif;
   --vp-font-family-base: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Segoe UI', sans-serif;
@@ -59,39 +62,35 @@
 }
 
 .dark {
-  --vp-c-brand-1: #E58A72;
-  --vp-c-brand-2: #EC9D88;
-  --vp-c-brand-3: #D9745B;
-  --vp-c-brand-soft: rgba(229, 138, 114, 0.14);
+  --z-accent-rgb: 127, 183, 176;
 
-  --vp-home-hero-name-background: linear-gradient(120deg, #F2ECE3 0%, #D9CFC2 45%, #E58A72 100%);
+  --vp-c-brand-1: #7FB7B0;
+  --vp-c-brand-2: #93C4BE;
+  --vp-c-brand-3: #6AA59E;
+  --vp-c-brand-soft: rgba(var(--z-accent-rgb), 0.14);
 
-  --vp-c-bg: #161412;
-  --vp-c-bg-alt: #121110;
-  --vp-c-bg-soft: #221F1C;
-  --vp-c-bg-mute: #2C2825;
-  --vp-c-bg-elev: #1E1B19;
-  --vp-c-divider: rgba(242, 236, 227, 0.1);
-  --vp-c-gutter: rgba(0, 0, 0, 0.4);
-  --vp-c-text-1: #EDE8E0;
-  --vp-c-text-2: #BFB7AC;
-  --vp-c-text-3: #8F877C;
+  --vp-c-bg: #1C1E21;
+  --vp-c-bg-alt: #18191C;
+  --vp-c-bg-soft: #25282C;
+  --vp-c-bg-mute: #2E3136;
+  --vp-c-bg-elev: #222428;
+  --vp-c-divider: rgba(220, 224, 228, 0.09);
+  --vp-c-gutter: rgba(0, 0, 0, 0.35);
+  --vp-c-text-1: #D6D8DA;
+  --vp-c-text-2: #A9ADB2;
+  --vp-c-text-3: #7D8288;
 
-  --vp-button-alt-border: rgba(242, 236, 227, 0.25);
-  --vp-button-brand-bg: #EDE8E0;
-  --vp-button-brand-border: #EDE8E0;
-  --vp-button-brand-text: #161412;
-  --vp-button-brand-hover-bg: #E58A72;
-  --vp-button-brand-hover-border: #E58A72;
-  --vp-button-brand-hover-text: #161412;
+  --vp-button-alt-border: rgba(220, 224, 228, 0.2);
+  --vp-button-brand-text: #1C1E21;
+  --vp-button-brand-hover-text: #1C1E21;
 
-  --vp-custom-block-tip-bg: rgba(143, 188, 90, 0.08);
-  --vp-custom-block-warning-bg: rgba(218, 165, 32, 0.08);
-  --vp-custom-block-danger-bg: rgba(224, 122, 95, 0.08);
+  --vp-custom-block-tip-bg: rgba(var(--z-accent-rgb), 0.07);
+  --vp-custom-block-warning-bg: rgba(214, 178, 96, 0.07);
+  --vp-custom-block-danger-bg: rgba(214, 120, 108, 0.07);
 
-  --z-cinnabar: #E58A72;
-  --z-gold: #DAA520;
-  --z-bamboo: #8FBC5A;
+  --z-tip: #7FB7B0;
+  --z-warn: #D6B260;
+  --z-danger: #D6786C;
 }
 
 /* ==================== Global ==================== */
@@ -101,18 +100,14 @@ body {
 }
 
 ::selection {
-  background: rgba(176, 58, 38, 0.16);
-}
-
-.dark ::selection {
-  background: rgba(229, 138, 114, 0.25);
+  background: rgba(var(--z-accent-rgb), 0.18);
 }
 
 /* ==================== Hero ==================== */
 
 .VPHero .name .clip {
   font-family: var(--z-font-heading);
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0.06em;
 }
 
@@ -184,7 +179,7 @@ body {
 }
 
 .vp-doc h1 {
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0.02em;
   line-height: 1.35;
   margin-bottom: 20px;
@@ -209,13 +204,9 @@ body {
 .vp-doc a {
   color: var(--vp-c-brand-1);
   text-decoration: underline;
-  text-decoration-color: rgba(176, 58, 38, 0.3);
+  text-decoration-color: rgba(var(--z-accent-rgb), 0.35);
   text-underline-offset: 3px;
   transition: text-decoration-color 0.2s ease;
-}
-
-.dark .vp-doc a {
-  text-decoration-color: rgba(229, 138, 114, 0.35);
 }
 
 .vp-doc a:hover {
@@ -231,7 +222,7 @@ body {
 }
 
 .vp-doc ol > li::marker {
-  color: var(--vp-c-brand-1);
+  color: var(--vp-c-text-3);
   font-weight: 600;
 }
 
@@ -247,14 +238,10 @@ body {
 /* Inline code */
 .vp-doc :not(pre) > code {
   background: var(--vp-c-bg-soft);
-  color: var(--vp-c-brand-3);
+  color: var(--vp-c-text-1);
   padding: 2px 6px;
   border-radius: 4px;
   font-size: 0.86em;
-}
-
-.dark .vp-doc :not(pre) > code {
-  color: var(--vp-c-brand-1);
 }
 
 /* Code blocks */
@@ -265,7 +252,7 @@ body {
 
 /* Blockquote */
 .vp-doc blockquote {
-  border-left: 3px solid var(--vp-c-brand-1);
+  border-left: 3px solid var(--vp-c-divider);
   padding: 4px 20px;
   margin: 24px 0;
   color: var(--vp-c-text-2);
@@ -300,9 +287,9 @@ body {
   border-left-style: solid;
 }
 
-.vp-doc .custom-block.tip { border-left-color: var(--z-bamboo); }
-.vp-doc .custom-block.warning { border-left-color: var(--z-gold); }
-.vp-doc .custom-block.danger { border-left-color: var(--z-cinnabar); }
+.vp-doc .custom-block.tip { border-left-color: var(--z-tip); }
+.vp-doc .custom-block.warning { border-left-color: var(--z-warn); }
+.vp-doc .custom-block.danger { border-left-color: var(--z-danger); }
 
 .vp-doc .custom-block .custom-block-title {
   font-weight: 700;
@@ -312,7 +299,7 @@ body {
 
 .VPNavBar .title {
   font-family: var(--z-font-heading);
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0.04em;
 }
 
@@ -344,7 +331,7 @@ body {
 }
 
 .VPSidebarItem.is-active > .item .link > .text {
-  color: var(--z-cinnabar);
+  color: var(--z-here);
   font-weight: 600;
 }
 
@@ -361,11 +348,11 @@ body {
 }
 
 .VPDocAsideOutline .outline-link.active {
-  color: var(--z-cinnabar);
+  color: var(--z-here);
 }
 
 .VPDocAsideOutline .outline-marker {
-  background-color: var(--z-cinnabar);
+  background-color: var(--z-here);
 }
 
 /* ==================== Footer ==================== */

@@ -101,7 +101,7 @@ function selectTag(tag) {
 
 .tag-title {
   font-family: var(--z-font-heading);
-  font-weight: 900;
+  font-weight: 700;
   font-size: 2rem;
   letter-spacing: 0.04em;
   color: var(--vp-c-text-1);

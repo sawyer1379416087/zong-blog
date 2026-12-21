@@ -79,7 +79,7 @@ defineProps({
 }
 
 .post-category {
-  color: var(--vp-c-brand-1);
+  color: var(--vp-c-text-2);
   font-weight: 600;
 }
 

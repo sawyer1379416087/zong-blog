@@ -101,9 +101,9 @@ function selectTag(tag) {
 
 .tag-title {
   font-family: var(--z-font-heading);
-  font-weight: 700;
+  font-weight: 800;
   font-size: 2rem;
-  letter-spacing: 0.04em;
+  letter-spacing: -0.01em;
   color: var(--vp-c-text-1);
   margin: 0 0 8px;
 }
@@ -147,7 +147,7 @@ function selectTag(tag) {
 }
 
 .tag-pill.active {
-  background: var(--vp-c-brand-1);
+  background: var(--vp-c-text-1);
   color: var(--vp-c-bg);
 }
 

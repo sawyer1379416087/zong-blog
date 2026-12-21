@@ -1,60 +1,59 @@
 /* ============================================================
-   粽的博客 — calm reading palette
-   Neutral paper, soft dark-grey ink, one muted 青 (grey-teal) accent.
-   The accent is reserved for links and "you are here"; everything
-   else (list numbers, category labels, meta) stays in greys.
-   Gold / bamboo / red only appear inside tip/warning/danger callouts.
+   粽的博客 — minimal black & white
+   White paper, near-black ink, one system-sans typeface everywhere.
+   Blue is reserved for links and "you are here"; everything else
+   (list numbers, category labels, meta) stays in greys.
    ============================================================ */
 
 :root {
-  --z-accent-rgb: 46, 110, 106;
+  --z-accent-rgb: 11, 107, 203;
 
-  --vp-c-brand-1: #2E6E6A;
-  --vp-c-brand-2: #3B7F7A;
-  --vp-c-brand-3: #245955;
-  --vp-c-brand-soft: rgba(var(--z-accent-rgb), 0.1);
+  --vp-c-brand-1: #0B6BCB;
+  --vp-c-brand-2: #1A7AD9;
+  --vp-c-brand-3: #0958A8;
+  --vp-c-brand-soft: rgba(var(--z-accent-rgb), 0.08);
 
   --vp-home-hero-name-color: var(--vp-c-text-1);
   --vp-home-hero-name-background: none;
 
-  --vp-c-bg: #F8F8F6;
-  --vp-c-bg-alt: #F1F1EE;
-  --vp-c-bg-soft: #ECECE8;
-  --vp-c-bg-mute: #E3E3DE;
+  --vp-c-bg: #FFFFFF;
+  --vp-c-bg-alt: #FAFAFA;
+  --vp-c-bg-soft: #F5F5F5;
+  --vp-c-bg-mute: #EDEDED;
   --vp-c-bg-elev: #FFFFFF;
-  --vp-c-divider: rgba(40, 44, 48, 0.09);
-  --vp-c-gutter: rgba(40, 44, 48, 0.07);
-  --vp-c-text-1: #33363A;
-  --vp-c-text-2: #5E6369;
-  --vp-c-text-3: #8C9197;
+  --vp-c-divider: #EAEAEA;
+  --vp-c-gutter: #EAEAEA;
+  --vp-c-text-1: #111111;
+  --vp-c-text-2: #555555;
+  --vp-c-text-3: #8F8F8F;
 
-  --vp-button-alt-bg: transparent;
-  --vp-button-alt-border: rgba(40, 44, 48, 0.18);
+  --vp-button-alt-bg: #FFFFFF;
+  --vp-button-alt-border: #E0E0E0;
   --vp-button-alt-text: var(--vp-c-text-1);
-  --vp-button-alt-hover-bg: var(--vp-c-bg-soft);
-  --vp-button-alt-hover-border: var(--vp-c-brand-1);
-  --vp-button-alt-hover-text: var(--vp-c-brand-1);
-  --vp-button-brand-bg: var(--vp-c-brand-1);
-  --vp-button-brand-border: var(--vp-c-brand-1);
+  --vp-button-alt-hover-bg: #FAFAFA;
+  --vp-button-alt-hover-border: #CCCCCC;
+  --vp-button-alt-hover-text: var(--vp-c-text-1);
+  --vp-button-brand-bg: #111111;
+  --vp-button-brand-border: #111111;
   --vp-button-brand-text: #FFFFFF;
-  --vp-button-brand-hover-bg: var(--vp-c-brand-2);
-  --vp-button-brand-hover-border: var(--vp-c-brand-2);
+  --vp-button-brand-hover-bg: #333333;
+  --vp-button-brand-hover-border: #333333;
   --vp-button-brand-hover-text: #FFFFFF;
 
-  --vp-custom-block-tip-bg: rgba(var(--z-accent-rgb), 0.06);
+  --vp-custom-block-tip-bg: #F5F8FC;
   --vp-custom-block-tip-border: transparent;
-  --vp-custom-block-warning-bg: rgba(184, 134, 11, 0.07);
+  --vp-custom-block-warning-bg: #FFF9EB;
   --vp-custom-block-warning-border: transparent;
-  --vp-custom-block-danger-bg: rgba(180, 70, 60, 0.06);
+  --vp-custom-block-danger-bg: #FFF4F3;
   --vp-custom-block-danger-border: transparent;
 
   --z-here: var(--vp-c-brand-1);
-  --z-tip: #4F8A84;
-  --z-warn: #B8913A;
-  --z-danger: #B4574C;
+  --z-tip: var(--vp-c-brand-1);
+  --z-warn: #D49B1F;
+  --z-danger: #D9453A;
 
-  --z-font-heading: 'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC', 'Noto Serif CJK SC', serif;
-  --vp-font-family-base: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Segoe UI', sans-serif;
+  --vp-font-family-base: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --z-font-heading: var(--vp-font-family-base);
   --vp-font-family-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
 
   --vp-nav-height: 64px;
@@ -62,35 +61,41 @@
 }
 
 .dark {
-  --z-accent-rgb: 127, 183, 176;
+  --z-accent-rgb: 82, 163, 245;
 
-  --vp-c-brand-1: #7FB7B0;
-  --vp-c-brand-2: #93C4BE;
-  --vp-c-brand-3: #6AA59E;
-  --vp-c-brand-soft: rgba(var(--z-accent-rgb), 0.14);
+  --vp-c-brand-1: #52A3F5;
+  --vp-c-brand-2: #6DB2F7;
+  --vp-c-brand-3: #3D8FE0;
+  --vp-c-brand-soft: rgba(var(--z-accent-rgb), 0.12);
 
-  --vp-c-bg: #1C1E21;
-  --vp-c-bg-alt: #18191C;
-  --vp-c-bg-soft: #25282C;
-  --vp-c-bg-mute: #2E3136;
-  --vp-c-bg-elev: #222428;
-  --vp-c-divider: rgba(220, 224, 228, 0.09);
-  --vp-c-gutter: rgba(0, 0, 0, 0.35);
-  --vp-c-text-1: #D6D8DA;
-  --vp-c-text-2: #A9ADB2;
-  --vp-c-text-3: #7D8288;
+  --vp-c-bg: #0A0A0A;
+  --vp-c-bg-alt: #0F0F0F;
+  --vp-c-bg-soft: #1A1A1A;
+  --vp-c-bg-mute: #242424;
+  --vp-c-bg-elev: #141414;
+  --vp-c-divider: #262626;
+  --vp-c-gutter: #000000;
+  --vp-c-text-1: #EDEDED;
+  --vp-c-text-2: #A1A1A1;
+  --vp-c-text-3: #737373;
 
-  --vp-button-alt-border: rgba(220, 224, 228, 0.2);
-  --vp-button-brand-text: #1C1E21;
-  --vp-button-brand-hover-text: #1C1E21;
+  --vp-button-alt-bg: #0A0A0A;
+  --vp-button-alt-border: #333333;
+  --vp-button-alt-hover-bg: #1A1A1A;
+  --vp-button-alt-hover-border: #444444;
+  --vp-button-brand-bg: #EDEDED;
+  --vp-button-brand-border: #EDEDED;
+  --vp-button-brand-text: #0A0A0A;
+  --vp-button-brand-hover-bg: #FFFFFF;
+  --vp-button-brand-hover-border: #FFFFFF;
+  --vp-button-brand-hover-text: #0A0A0A;
 
-  --vp-custom-block-tip-bg: rgba(var(--z-accent-rgb), 0.07);
-  --vp-custom-block-warning-bg: rgba(214, 178, 96, 0.07);
-  --vp-custom-block-danger-bg: rgba(214, 120, 108, 0.07);
+  --vp-custom-block-tip-bg: rgba(var(--z-accent-rgb), 0.08);
+  --vp-custom-block-warning-bg: rgba(212, 155, 31, 0.1);
+  --vp-custom-block-danger-bg: rgba(217, 69, 58, 0.1);
 
-  --z-tip: #7FB7B0;
-  --z-warn: #D6B260;
-  --z-danger: #D6786C;
+  --z-warn: #E3B341;
+  --z-danger: #F06A5F;
 }
 
 /* ==================== Global ==================== */
@@ -106,14 +111,13 @@ body {
 /* ==================== Hero ==================== */
 
 .VPHero .name .clip {
-  font-family: var(--z-font-heading);
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
 
 .VPHero .text {
-  font-family: var(--z-font-heading);
   font-weight: 500;
+  letter-spacing: -0.01em;
   color: var(--vp-c-text-2);
 }
 
@@ -127,7 +131,7 @@ body {
 
 .VPHero .tagline {
   font-size: 1rem;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.04em;
   color: var(--vp-c-text-3);
 }
 
@@ -155,10 +159,10 @@ body {
   padding: 0 0 12px;
   border-top: none;
   border-bottom: 1px solid var(--vp-c-divider);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   line-height: 1.6;
-  font-weight: 700;
-  letter-spacing: 0.2em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   color: var(--vp-c-text-3);
 }
 
@@ -179,8 +183,8 @@ body {
 }
 
 .vp-doc h1 {
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-weight: 800;
+  letter-spacing: -0.01em;
   line-height: 1.35;
   margin-bottom: 20px;
 }
@@ -298,9 +302,7 @@ body {
 /* ==================== Nav ==================== */
 
 .VPNavBar .title {
-  font-family: var(--z-font-heading);
   font-weight: 700;
-  letter-spacing: 0.04em;
 }
 
 .VPNavBar:not(.home.top) .content-body,
@@ -363,7 +365,7 @@ body {
 }
 
 .VPFooter .message {
-  letter-spacing: 0.15em;
+  letter-spacing: 0.08em;
   color: var(--vp-c-text-3);
 }
 
@@ -378,7 +380,6 @@ body {
 @media (max-width: 768px) {
   .vp-doc h1 { font-size: 1.6rem; }
   .vp-doc h2 { font-size: 1.3rem; margin-top: 40px; padding-top: 20px; }
-  .VPHero .name .clip { letter-spacing: 0.03em; }
 }
 
 @media (prefers-reduced-motion: reduce) {

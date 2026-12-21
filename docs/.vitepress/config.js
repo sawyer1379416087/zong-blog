@@ -66,7 +66,7 @@ export default {
 
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/zong-blog/logo.svg' }],
-    ['meta', { name: 'theme-color', content: '#1E1A16' }],
+    ['meta', { name: 'theme-color', content: '#FFFFFF' }],
     ['meta', { name: 'og:type', content: 'website' }],
   ],
 
